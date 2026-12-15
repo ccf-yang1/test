@@ -58,12 +58,17 @@
   .kv .item{background:var(--brand-soft); border-radius:10px; padding:10px 12px;}
   .kv .item .k{font-size:12px; color:var(--muted);}
   .kv .item .v{font-size:17px; font-weight:700; color:var(--brand);}
+  .kv .item.green{background:var(--green-soft);}
+  .kv .item.green .v{color:var(--green);}
 
   .callout{border-left:4px solid var(--brand); background:var(--brand-soft); padding:10px 14px; border-radius:8px; margin:12px 0;}
   .callout.red{border-color:var(--red); background:var(--red-soft);}
+  .callout.green{border-color:var(--green); background:var(--green-soft);}
   .callout.amber{border-color:var(--amber); background:var(--amber-soft);}
 
   .formula{background:#f3f4f6; border-radius:8px; padding:10px 14px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:14px; overflow-x:auto;}
+
+  .tag{display:inline-block; background:var(--amber-soft); color:var(--amber); font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; margin-right:6px;}
 
   footer{color:var(--muted); font-size:13px; text-align:center; padding:8px 0 24px;}
 
@@ -161,8 +166,86 @@
     </div>
   </div>
 
+  <!-- ========== 新增：居民自筹100万 ========== -->
   <div class="card">
-    <h2><span class="num">5</span>居民视角：真正的“收益”在这里</h2>
+    <h2><span class="num">5</span>方案补充：居民自筹 100万/户</h2>
+    <p><span class="tag">新增</span>前提：<strong>每户居民自己拿出100万元现金</strong>支持原拆原建（不是发给居民，而是居民出资）。房屋照常回迁。</p>
+    <div class="kv green">
+      <div class="item green"><div class="k">每户自筹</div><div class="v">100万</div></div>
+      <div class="item green"><div class="k">168户合计</div><div class="v">1.68亿</div></div>
+      <div class="item green"><div class="k">资金性质</div><div class="v">流入项目</div></div>
+    </div>
+    <p>这1.68亿直接进入项目资金盘，属于实施主体的收入项，用于覆盖建安成本。相当于居民“以少补多”：拿100万换一套 5万→11万 的新房。</p>
+
+    <h3>重算盈亏（建安1万/㎡、售价11万/㎡，原净额加回1.68亿）</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>容积率</th><th>原净额</th><th>+居民自筹后</th><th>结论</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.5</td><td>−0.69亿</td><td><strong>+0.99亿</strong></td><td><span class="badge b-green">转正</span></td></tr>
+          <tr><td>1.8</td><td>−0.57亿</td><td><strong>+1.11亿</strong></td><td><span class="badge b-green">转正</span></td></tr>
+          <tr><td>2.5</td><td>−0.29亿</td><td><strong>+1.39亿</strong></td><td><span class="badge b-green">转正</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout green">
+      <strong>结论3：</strong>只要每户掏100万，三种容积率情景<strong>全部由亏转盈</strong>，净利润0.99~1.39亿，项目财务上变得可行。
+    </div>
+
+    <h3>其实不用掏100万：每户持平门槛</h3>
+    <p>反推“刚好打平”所需的自筹金额（售价11万、建安1万）：</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>容积率</th><th>原缺口</th><th>每户需自筹 ≥</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.5</td><td>0.69亿</td><td>约 41万</td></tr>
+          <tr><td>1.8</td><td>0.57亿</td><td>约 34万</td></tr>
+          <tr><td>2.5</td><td>0.29亿</td><td>约 17万</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <strong>结论4：</strong>容积率1.5时每户约<strong>41万</strong>即可打平，2.5时约<strong>17万</strong>。100万/户属于“<strong>超额自筹</strong>”，为项目留下0.99~1.39亿利润安全垫——这部分超额归开发商利润还是返还居民，是核心谈判点。
+    </div>
+
+    <h3>居民视角：掏100万划不划算？</h3>
+    <p>投入：100万现金 + 交出旧房（70㎡×5万=350万）　→　得到：70㎡新房（70㎡×11万=770万）</p>
+    <div class="kv green">
+      <div class="item green"><div class="k">居民净增值</div><div class="v">+320万/户</div></div>
+      <div class="item green"><div class="k">投入产出比</div><div class="v">约 91%</div></div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>情景</th><th>居民掏钱</th><th>居民净增值/户</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>不改造</td><td>—</td><td>0（维持350万）</td></tr>
+          <tr><td>原拆原建·不掏钱</td><td>0</td><td>+420万</td></tr>
+          <tr><td>原拆原建·居民掏100万</td><td>−100万</td><td><strong>+320万</strong></td></tr>
+          <tr><td>原拆原建·居民掏41万（1.5持平）</td><td>−41万</td><td>+379万</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <strong>结论5：</strong>居民掏100万后仍有约<strong>320万净增值、约91%投入产出比</strong>，仍具吸引力；但相比不掏钱少赚100万，居民自然会问“凭什么我出钱、开发商赚钱”。
+    </div>
+
+    <h3>现实障碍（账算得平 ≠ 事办得成）</h3>
+    <ul>
+      <li><strong>出资意愿分化</strong>：168户中只要有一部分（老人、困难户、出租户）拿不出或不认可100万，项目就卡壳。100万现金对很多家庭是硬门槛。</li>
+      <li><strong>公平性争议</strong>：不同楼层、朝向、面积的居民受益不同，却统一掏100万，易生纠纷。</li>
+      <li><strong>资金监管</strong>：1.68亿居民资金需专户监管、分阶段归集，操作复杂、信用要求高。</li>
+      <li><strong>缺口兜底</strong>：若部分居民不出钱，缺口谁补、实施主体是否愿意垫，决定项目边界。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">6</span>居民视角：真正的“收益”在这里</h2>
     <p>对居民而言，房屋从5万/㎡变为新房，市值显著跃升：</p>
     <div class="kv">
       <div class="item"><div class="k">单户理论增值</div><div class="v">约 +420万</div></div>
@@ -176,15 +259,14 @@
   </div>
 
   <div class="card">
-    <h2><span class="num">6</span>最终结论</h2>
+    <h2><span class="num">7</span>最终结论</h2>
     <ul>
-      <li><strong>纯财务视角（实施主体）：不盈利</strong>。中性情景亏0.3~0.7亿，安全边际极低。</li>
-      <li>能否做成取决于三件事能否突破假设：
-        <br>① 容积率能否批到2.5以上（受日照、限高约束）
-        <br>② 建安+安置成本能否压到1万/㎡以内
-        <br>③ 新房售价能否站上12万/㎡
-        <br>另需确认土地取得方式（协议出让/划拨）与政府补贴，会大幅改变账算。</li>
-      <li><strong>居民视角有显著收益（户均理论增值约400万级）</strong>，但这是土地红利与补贴的结果，非项目自平衡结果。</li>
+      <li><strong>纯财务视角（不筹资）：不盈利</strong>。中性情景亏0.3~0.7亿，安全边际极低。</li>
+      <li><strong>居民自筹100万/户（1.68亿）后：项目由亏转盈0.99~1.39亿</strong>，市场化自平衡成立。</li>
+      <li><strong>其实不必掏100万</strong>：按当前参数每户<strong>17~41万</strong>即可持平；100万是“超额”，多出的部分构成实施主体利润或居民分红空间——这笔钱<strong>归谁所有</strong>是核心谈判点。</li>
+      <li><strong>居民视角：掏100万仍净赚约320万（收益率约91%）</strong>，有吸引力，但会引发“我出钱、谁受益”的博弈。</li>
+      <li><strong>最大风险不是算账，而是落地</strong>：居民出资意愿分化、公平性、资金监管才是真正的卡点，<strong>账能算平 ≠ 事能办成</strong>。</li>
+      <li>能否做成还取决于：容积率能否批到2.5以上、建安+安置成本能否压缩、新房售价能否站上预期、土地取得方式与补贴政策。</li>
     </ul>
     <div class="callout">
       以上为有限假设下的估算模型，容积率、建安成本、土地取得方式、补贴政策任一变化都会显著改变结论，<strong>最终以实际规划条件和官方数据为准</strong>。
