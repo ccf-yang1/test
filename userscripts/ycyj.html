@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>上海某小区原拆原建收益测算分析</title>
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --text:#1f2937; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-soft:#eff6ff;
+    --red:#dc2626; --red-soft:#fef2f2; --green:#059669; --green-soft:#ecfdf5;
+    --amber:#b45309; --amber-soft:#fffbeb;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,sans-serif;
+    line-height:1.7; font-size:16px;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:16px;}
+  header.hero{
+    background:linear-gradient(135deg,#2563eb,#1e40af);
+    color:#fff; border-radius:16px; padding:24px 20px; margin-bottom:16px;
+  }
+  header.hero h1{margin:0 0 8px; font-size:22px; line-height:1.35;}
+  header.hero p{margin:0; opacity:.9; font-size:14px;}
+
+  .card{
+    background:var(--card); border-radius:14px; padding:18px 16px;
+    margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.06);
+  }
+  h2{font-size:18px; margin:0 0 12px; display:flex; align-items:center; gap:8px;}
+  h2 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:8px; background:var(--brand-soft);
+    color:var(--brand); font-size:14px; font-weight:700; flex:0 0 auto;
+  }
+  h3{font-size:15px; margin:16px 0 8px; color:var(--brand);}
+  p{margin:8px 0;}
+  ul{margin:8px 0; padding-left:20px;}
+  li{margin:4px 0;}
+
+  /* 表格：手机上横向滚动，不挤压 */
+  .table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:10px 0;}
+  table{border-collapse:collapse; width:100%; min-width:460px; font-size:14px;}
+  th,td{border:1px solid var(--line); padding:8px 10px; text-align:right; white-space:nowrap;}
+  th{background:#f3f4f6; font-weight:600; text-align:center;}
+  td:first-child,th:first-child{text-align:left;}
+  tr:nth-child(even) td{background:#fafafa;}
+
+  .badge{display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; font-weight:600;}
+  .b-red{background:var(--red-soft); color:var(--red);}
+  .b-green{background:var(--green-soft); color:var(--green);}
+  .b-amber{background:var(--amber-soft); color:var(--amber);}
+
+  .kv{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin:10px 0;}
+  .kv .item{background:var(--brand-soft); border-radius:10px; padding:10px 12px;}
+  .kv .item .k{font-size:12px; color:var(--muted);}
+  .kv .item .v{font-size:17px; font-weight:700; color:var(--brand);}
+
+  .callout{border-left:4px solid var(--brand); background:var(--brand-soft); padding:10px 14px; border-radius:8px; margin:12px 0;}
+  .callout.red{border-color:var(--red); background:var(--red-soft);}
+  .callout.amber{border-color:var(--amber); background:var(--amber-soft);}
+
+  .formula{background:#f3f4f6; border-radius:8px; padding:10px 14px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:14px; overflow-x:auto;}
+
+  footer{color:var(--muted); font-size:13px; text-align:center; padding:8px 0 24px;}
+
+  @media (max-width:480px){
+    body{font-size:15px;}
+    .wrap{padding:10px;}
+    header.hero{padding:20px 16px; border-radius:12px;}
+    header.hero h1{font-size:19px;}
+    .card{padding:14px 12px; border-radius:12px;}
+    h2{font-size:16px;}
+  }
+  @media print{
+    body{background:#fff;}
+    .card{box-shadow:none; border:1px solid #ddd; break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>上海某小区原拆原建 · 收益测算分析</h1>
+    <p>200m×200m 地块 · 14栋6层老房 · 现状房价5万/㎡ · 周边新房10~12万/㎡</p>
+  </header>
+
+  <div class="card">
+    <h2><span class="num">1</span>现状基本盘</h2>
+    <div class="kv">
+      <div class="item"><div class="k">用地面积</div><div class="v">40,000 ㎡</div></div>
+      <div class="item"><div class="k">总户数</div><div class="v">168 户</div></div>
+      <div class="item"><div class="k">现状总建面</div><div class="v">11,760 ㎡</div></div>
+      <div class="item"><div class="k">现状容积率</div><div class="v">0.29</div></div>
+    </div>
+    <ul>
+      <li>14栋 × 6层 × 1层2户 = 168户；假设套均70㎡，现状总建面 ≈ 11,760㎡</li>
+      <li>现状房屋市值：11,760㎡ × 5万/㎡ ≈ <strong>5.88亿元</strong></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">2</span>容积率：原拆原建的“总开关”</h2>
+    <div class="formula">容积率 = 总建筑面积 ÷ 用地面积</div>
+    <p>容积率决定这块地“能长出多少可卖的房子”。受规划上限、日照、限高、消防间距等硬约束，一般原拆原建可获批 <strong>1.5~2.5</strong>（取1.8为中性假设）。</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>容积率</th><th>总建面(㎡)</th><th>回迁(㎡)</th><th>可售增量(㎡)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.5</td><td>60,000</td><td>11,760</td><td>48,240</td></tr>
+          <tr><td>1.8</td><td>72,000</td><td>11,760</td><td>60,240</td></tr>
+          <tr><td>2.5</td><td>100,000</td><td>11,760</td><td>88,240</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">3</span>成本与收入测算（中性口径）</h2>
+    <p>建安综合成本取 <strong>10,000元/㎡</strong>；新增可售面积按新房 <strong>11万/㎡</strong> 出售。</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>容积率</th><th>成本</th><th>销售收入</th><th>净额</th><th>结论</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.5</td><td>6.00亿</td><td>5.31亿</td><td>−0.69亿</td><td><span class="badge b-red">亏损</span></td></tr>
+          <tr><td>1.8</td><td>7.20亿</td><td>6.63亿</td><td>−0.57亿</td><td><span class="badge b-red">亏损</span></td></tr>
+          <tr><td>2.5</td><td>10.00亿</td><td>9.71亿</td><td>−0.29亿</td><td><span class="badge b-red">亏损</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout red">
+      <strong>结论1：</strong>中性假设下三种容积率情景<strong>全部亏损</strong>（0.3~0.7亿），实施主体无直接财务收益。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">4</span>敏感性分析：盈利临界点</h2>
+    <div class="formula">盈利条件：(40000F − 11760) × P ≥ 40000F × C<br>即 P/C ≥ 40000F ÷ (40000F − 11760)</div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>容积率F</th><th>回迁占比</th><th>需P/C ≥</th><th>售价11万时需建安≤</th><th>建安1万时需售价≥</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.5</td><td>19.6%</td><td>1.24</td><td>8.86万</td><td>12.4万</td></tr>
+          <tr><td>1.8</td><td>16.3%</td><td>1.20</td><td>9.20万</td><td>12.0万</td></tr>
+          <tr><td>2.5</td><td>11.8%</td><td>1.13</td><td>9.71万</td><td>11.3万</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout amber">
+      <strong>结论2：</strong>盈亏平衡需“容积率2.5 + 售价12万 + 建安≤9.7万/㎡”三者同时达到最有利值才<strong>勉强持平</strong>，安全边际几乎为零。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">5</span>居民视角：真正的“收益”在这里</h2>
+    <p>对居民而言，房屋从5万/㎡变为新房，市值显著跃升：</p>
+    <div class="kv">
+      <div class="item"><div class="k">单户理论增值</div><div class="v">约 +420万</div></div>
+      <div class="item"><div class="k">168户合计</div><div class="v">约 7.06亿</div></div>
+    </div>
+    <ul>
+      <li>回迁面积有限，只有原面积部分享受该跃升，增购部分需补差</li>
+      <li>过渡期2~3年租房成本、装修成本由谁承担，直接决定净收益</li>
+      <li><strong>居民收益的真实来源是土地增值 + 城市更新补贴</strong>，而非项目经营性盈利</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">6</span>最终结论</h2>
+    <ul>
+      <li><strong>纯财务视角（实施主体）：不盈利</strong>。中性情景亏0.3~0.7亿，安全边际极低。</li>
+      <li>能否做成取决于三件事能否突破假设：
+        <br>① 容积率能否批到2.5以上（受日照、限高约束）
+        <br>② 建安+安置成本能否压到1万/㎡以内
+        <br>③ 新房售价能否站上12万/㎡
+        <br>另需确认土地取得方式（协议出让/划拨）与政府补贴，会大幅改变账算。</li>
+      <li><strong>居民视角有显著收益（户均理论增值约400万级）</strong>，但这是土地红利与补贴的结果，非项目自平衡结果。</li>
+    </ul>
+    <div class="callout">
+      以上为有限假设下的估算模型，容积率、建安成本、土地取得方式、补贴政策任一变化都会显著改变结论，<strong>最终以实际规划条件和官方数据为准</strong>。
+    </div>
+  </div>
+
+  <footer>
+    本页为基于公开假设的测算示意，仅供参考 · 数据请以实际规划批复与官方口径为准
+  </footer>
+
+</div>
+</body>
+</html>
